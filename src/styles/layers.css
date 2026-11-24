@@ -1,0 +1,67 @@
+/* Cloud layer panels */
+/* layer sections */
+.layer {
+  padding-block: 16vh;
+}
+.panel {
+  max-width: 34rem;
+}
+h2 {
+  font: 650 clamp(2rem, 4.4vw, 3.3rem)/1.02 var(--f-display);
+  letter-spacing: -0.025em;
+  margin: 1rem 0 1rem;
+  text-wrap: balance;
+}
+.layer p.lede {
+  max-width: none;
+}
+.map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 1.8rem;
+}
+.cell {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: rgba(12, 19, 34, 0.74);
+  padding: 14px 16px;
+}
+.cell.az {
+  border-color: rgba(77, 163, 255, 0.55);
+}
+.k {
+  display: block;
+  font: 500 0.66rem/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 11px;
+}
+.cell.az .k {
+  color: var(--azure);
+}
+.cell ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.arrow {
+  align-self: center;
+  color: var(--azure);
+  font: 400 1.3rem/1 var(--f-mono);
+}
+@media (max-width: 560px) {
+  .map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}

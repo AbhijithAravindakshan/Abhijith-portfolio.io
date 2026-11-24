@@ -1,0 +1,183 @@
+/* Scroll-driven career journey */
+/* journey */
+.journey {
+  height: 760vh;
+  margin-top: 4vh;
+}
+.jstick {
+  position: sticky;
+  top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+}
+.jwrap {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding-block: 16px calc(22px + env(safe-area-inset-bottom, 0px));
+}
+.jtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.jyear {
+  font: 700 clamp(2.6rem, 8vw, 6rem)/0.9 var(--f-display);
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ice);
+  font-variant-numeric: tabular-nums;
+}
+.jcards {
+  display: grid;
+  align-self: center;
+  max-width: 31rem;
+}
+.ms {
+  grid-area: 1/1;
+  align-self: center;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+  background: rgba(7, 11, 20, 0.42);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 28px);
+}
+.ms.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms {
+    transition: none;
+    transform: none;
+  }
+}
+.ms.next {
+  border-color: var(--azure);
+}
+.ms-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+  font: 500 0.7rem/1.3 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ms-meta .ty {
+  color: var(--azure);
+}
+.ms h3 {
+  font: 650 clamp(1.45rem, 3vw, 2.1rem)/1.08 var(--f-display);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+  text-wrap: balance;
+}
+.ms .where {
+  font: 400 0.78rem/1.5 var(--f-mono);
+  color: var(--ice);
+  margin: 0 0 0.8rem;
+}
+.ms ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 5px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+.ms-cta {
+  margin: 1.2rem 0 0;
+}
+.jbar {
+  position: relative;
+  height: 2px;
+  background: var(--line);
+  margin: 18px 14px 34px;
+}
+.jfill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: var(--azure);
+  box-shadow: 0 0 10px var(--azure);
+}
+.jt {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+}
+.jtick {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.jtick::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--ink);
+  transform: rotate(45deg);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.jt.passed .jtick::before {
+  border-color: var(--azure);
+}
+.jt.on .jtick::before {
+  background: var(--azure);
+  border-color: var(--ice);
+}
+.jl {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 400 0.68rem/1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.jt.on .jl {
+  color: var(--ice);
+}
+@media (max-width: 640px) {
+  .jl {
+    display: none;
+  }
+  .jt.on .jl {
+    display: block;
+  }
+  .jtop .jyear {
+    font-size: 2.6rem;
+  }
+  .jcards {
+    align-self: end;
+  }
+  .jwrap {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+.in-journey .hud {
+  display: none;
+}

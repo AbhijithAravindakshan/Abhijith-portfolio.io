@@ -1,0 +1,82 @@
+/* Animated section backgrounds (projects) */
+/* projects: clear animated background instead of blurred 3D scene */
+#projects,
+#credentials,
+#contact {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 12vh;
+  margin-top: 12vh;
+  padding-top: 8vh;
+}
+#projects .pbg,
+#credentials .pbg,
+#contact .pbg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 36rem at 80% 20%, #0f2347 0%, transparent 70%),
+    linear-gradient(180deg, #070b14 0%, #0a1428 50%, #070b14 100%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+#projects .sheet,
+#credentials .sheet,
+#contact .sheet {
+  background: rgba(7, 11, 20, 0.42);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    0 0 0 1px rgba(77, 163, 255, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.35);
+}
+#projects .sheet h2,
+#projects .sheet .lede,
+#projects .trio p,
+#projects .case-head h3 {
+  text-shadow: 0 1px 10px rgba(7, 11, 20, 0.95);
+}
+#projects .flow li {
+  background: rgba(12, 19, 34, 0.82);
+}
+#projects .tab[aria-selected="true"] {
+  background: rgba(12, 19, 34, 0.97);
+}
+
+#credentials,
+#contact {
+  margin-top: 12vh;
+  padding-top: 8vh;
+  padding-bottom: 12vh;
+}
+#credentials .sheet h2,
+#credentials .sheet .lede,
+#contact .sheet h2,
+#contact .sheet .lede {
+  text-shadow: 0 1px 10px rgba(7, 11, 20, 0.95);
+}
+#contact {
+  padding-bottom: 30vh;
+}
+#contact .pbg {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 10%);
+  background: #0a1531;
+}
