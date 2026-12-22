@@ -3,7 +3,7 @@ export const profile = {
   initials: "AA",
   role: "Network & security engineer",
   /** Put a file in /public (e.g. '/portrait.jpg') and set it here to show a photo. */
-  photo: "",
+  photo: "/portrait.jpg",
   email: "abhijitha.ksa15@gmail.com",
   phone: "+966 590 630 790",
   location: "Riyadh, Saudi Arabia",

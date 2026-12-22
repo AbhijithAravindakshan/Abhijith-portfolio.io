@@ -1,8 +1,85 @@
 /**
  * Project case studies. `extras` are rendered in order below the Goal / Built /
- * Outcome trio. Supported extra kinds: code, severity, outline, table.
+ * Outcome trio. Supported extra kinds: code, severity, outline, table, links.
  */
 export const projects = [
+  {
+    id: "nexus",
+    tab: "NEXUS Threat Intelligence",
+    title: "NEXUS Threat Intelligence",
+    caseNo: "Cybersecurity · v1.0",
+    tags: ["Python", "Flask", "React", "Scikit-learn", "Scapy"],
+    flowLabel: "NEXUS monitoring workflow",
+    flow: [
+      ["Capture", "Collect network packets for analysis"],
+      ["Detect", "Classify suspicious traffic with a trained model"],
+      ["Scan", "Check host processes and system indicators"],
+      ["Review", "See findings in the dashboard and reports"],
+    ],
+    goal: "Combine network intrusion detection and system-level malware scanning in one monitoring platform.",
+    built:
+      "Built a Python and Flask backend with a React dashboard, machine-learning-based traffic analysis, automated host scans, and threat reporting.",
+    outcome:
+      "A documented end-to-end security project with live monitoring features and a public repository for review.",
+    extras: [
+      {
+        kind: "links",
+        title: "Source code & documentation",
+        note: "Public GitHub repository",
+        items: [
+          {
+            label: "nexus-threat-intelligence",
+            description:
+              "Source code, setup instructions and project documentation",
+            href: "https://github.com/AbhijithAravindakshan/nexus-threat-intelligence",
+            action: "View on GitHub",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "websites",
+    tab: "Web Projects",
+    title: "Live Website Portfolio",
+    caseNo: "Web development · 4 live sites",
+    stackLabel: "Technologies used across these projects",
+    tags: ["JavaScript", "React", "Node.js", "Three.js", "MongoDB"],
+    goal: "Build public-facing websites for businesses and professionals in different sectors.",
+    built:
+      "Developed four live websites covering interior design, healthcare, civil engineering and automotive accessories.",
+    outcome:
+      "All four sites are published and available for recruiters to review.",
+    extras: [
+      {
+        kind: "links",
+        title: "Live websites",
+        note: "4 live websites",
+        items: [
+          {
+            label: "Kuvo",
+            description: "Interior design and wood finishing",
+            href: "https://kuvo.sa/",
+          },
+          {
+            label: "RKA Clinics",
+            description: "Healthcare",
+            href: "https://rka-clinics.netlify.app/",
+          },
+          {
+            label: "Civil Engineer Portfolio",
+            description: "Portfolio for a civil engineer",
+            href: "https://loquacious-liger-75fa7b.netlify.app/",
+          },
+          {
+            label: "Sector 8",
+            description: "Automotive accessories",
+            href: "https://sector8-official.netlify.app/",
+          },
+        ],
+      },
+    ],
+  },
   {
     id: "soc",
     tab: "Home SOC Lab",

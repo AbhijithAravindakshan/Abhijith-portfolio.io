@@ -8,7 +8,7 @@ import CertViewer from "../ui/CertViewer";
 import SectionBackground from "../../backgrounds/SectionBackground";
 
 function CredentialCard({ item, onView }) {
-  const { title, issuer, mono, file, inProgress } = item;
+  const { title, issuer, mono, file, url, inProgress } = item;
   return (
     <article className="cc">
       <div className="mono" aria-hidden="true">
@@ -30,6 +30,15 @@ function CredentialCard({ item, onView }) {
             >
               View certificate
             </button>
+          ) : url ? (
+            <a
+              className="view"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Verify certificate
+            </a>
           ) : (
             <span className="na">
               {inProgress

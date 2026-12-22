@@ -1,7 +1,6 @@
 /**
- * To attach a real certificate, put the file in /public/certs and set
- * `file: '/certs/name.pdf'` (or .jpg / .png). The card then gets a
- * "View certificate" button that opens it in the viewer.
+ * Put certificate files in /public/certs and set `file` to the public path.
+ * Add `url` when a credential should link to its online verification page.
  */
 export const credentialGroups = [
   {
@@ -11,13 +10,19 @@ export const credentialGroups = [
         title: "Certified Ethical Hacker v12",
         issuer: "EC-Council",
         mono: "EC",
-        file: "",
+        file: "/certs/ceh.png",
       },
       {
         title: "Certified Penetration Tester",
         issuer: "Red Team Hacker Academy",
         mono: "RT",
-        file: "",
+        file: "/certs/cpt-v3.png",
+      },
+      {
+        title: "Coursera Professional Certificate",
+        issuer: "Coursera",
+        mono: "CO",
+        url: "https://www.coursera.org/account/accomplishments/professional-cert/certificate/F0QS5PZXFG88",
       },
     ],
   },

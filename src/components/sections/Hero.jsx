@@ -28,6 +28,13 @@ export default function Hero() {
             <a className="btn ghost" href="#journey">
               See my journey
             </a>
+            <a
+              className="btn ghost resume-download"
+              href="/resume.pdf"
+              download="Abhijith-A-Resume.pdf"
+            >
+              Download resume
+            </a>
           </div>
         </div>
         <aside className="badge" aria-label="Profile">

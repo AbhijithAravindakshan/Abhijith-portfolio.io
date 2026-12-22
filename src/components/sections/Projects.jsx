@@ -24,10 +24,10 @@ export default function Projects() {
       <div className="wrap">
         <div className="sheet wide">
           <p className="eyebrow">Projects</p>
-          <h2>Labs I built, broke and fixed.</h2>
+          <h2>Selected security &amp; web projects.</h2>
           <p className="lede s">
-            Three hands-on security projects. Pick one to see how it fits
-            together and what it produced.
+            Cybersecurity labs and live websites. Select a project to see what
+            I built and explore the published sites.
           </p>
 
           <div className="tabs" role="tablist" aria-label="Projects">

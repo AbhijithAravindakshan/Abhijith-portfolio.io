@@ -30,6 +30,28 @@ function CodeBlock({ block }) {
 
 function Extra({ block }) {
   switch (block.kind) {
+    case "links":
+      return (
+        <div className="term">
+          <div className="term-bar">
+            <b>{block.title}</b>
+            <span>
+              {block.note || `${block.items.length} published projects`}
+            </span>
+          </div>
+          <ul className="project-links">
+            {block.items.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  <strong>{item.label}</strong>
+                  <span>{item.description}</span>
+                  <small>{item.action || "Visit site"} ↗</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
     case "code":
       return <CodeBlock block={block} />;
     case "severity":
@@ -98,6 +120,7 @@ export default function ProjectCase({ project, active }) {
     title,
     caseNo,
     tags,
+    stackLabel,
     flow,
     flowLabel,
     goal,
@@ -116,23 +139,26 @@ export default function ProjectCase({ project, active }) {
         <h3>{title}</h3>
         <span className="case-no">{caseNo}</span>
       </div>
+      {stackLabel && <p className="stack-label">{stackLabel}</p>}
       <ul className="tags">
         {tags.map((t) => (
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <ol
-        className="flow"
-        style={{ "--n": flow.length }}
-        aria-label={flowLabel}
-      >
-        {flow.map(([name, text]) => (
-          <li key={name}>
-            <b>{name}</b>
-            <span>{text}</span>
-          </li>
-        ))}
-      </ol>
+      {flow && (
+        <ol
+          className="flow"
+          style={{ "--n": flow.length }}
+          aria-label={flowLabel}
+        >
+          {flow.map(([name, text]) => (
+            <li key={name}>
+              <b>{name}</b>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       <div className="trio">
         <div>
           <h4>Goal</h4>

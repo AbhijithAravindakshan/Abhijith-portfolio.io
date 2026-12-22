@@ -73,10 +73,47 @@
   text-shadow: 0 1px 10px rgba(7, 11, 20, 0.95);
 }
 #contact {
-  padding-bottom: 30vh;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  display: grid;
+  align-items: center;
+  margin-top: 0;
+  padding: clamp(24px, 5vh, 56px) 0;
 }
 #contact .pbg {
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 10%);
+  -webkit-mask-image: none;
+  mask-image: none;
   background: #0a1531;
+}
+@media (min-width: 821px) {
+  #contact {
+    padding-block: 6px;
+  }
+  #contact .sheet {
+    padding: 12px 28px;
+  }
+  #contact .sheet h2 {
+    margin-top: 0.5rem;
+  }
+  #contact .contact {
+    gap: 12px 24px;
+    margin-top: 0.4rem;
+  }
+  #contact .cl li {
+    padding: 6px 12px;
+    min-height: 2.6rem;
+  }
+  #contact .cf {
+    gap: 5px;
+  }
+  #contact .fld textarea {
+    min-height: 4.5rem;
+  }
+  #contact .draft header {
+    padding: 8px 10px;
+  }
+  #contact .draft pre {
+    padding: 10px;
+    line-height: 1.35;
+  }
 }
